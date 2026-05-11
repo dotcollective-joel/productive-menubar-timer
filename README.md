@@ -36,7 +36,7 @@ open ProductiveTimer.xcodeproj
 2. Find your **Organization ID** in the URL of any Productive page (`app.productive.io/<ORG_ID>/...`).
 3. Launch ProductiveTimer; the onboarding screen asks for the token, organisation ID, and your email so it can resolve your `person_id`.
 
-The token is stored in the macOS Keychain; the organisation ID and resolved person ID are in `UserDefaults`.
+The token is stored in `~/Library/Application Support/ProductiveTimer/credentials.json` (perms `0600`, owner-only). The organisation ID and resolved person ID are in `UserDefaults`.
 
 ## Testing
 
