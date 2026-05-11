@@ -39,7 +39,7 @@ enum DurationParser {
         // Match "<number><h>" and/or "<number><m>" (or just a bare number = minutes)
         var total = 0
         var matchedAny = false
-        var scanner = Scanner(string: trimmed)
+        let scanner = Scanner(string: trimmed)
         scanner.charactersToBeSkipped = .whitespaces
 
         while !scanner.isAtEnd {

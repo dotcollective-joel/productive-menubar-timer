@@ -57,9 +57,20 @@ private struct MenuBarLabel: View {
     let state: AppState
 
     var body: some View {
-        // MenuBarExtra labels can't reliably host TimelineView — live tick is in the popover instead.
-        // Here we just swap the icon to indicate something is running.
-        let isAnythingRunning = state.todayEntries.contains(where: { $0.isTracking })
-        Image(systemName: isAnythingRunning ? "timer.circle.fill" : "timer")
+        let tick = state.clockTick
+        let running = state.todayEntries.first(where: { $0.isTracking })
+
+        Group {
+            if let running, let started = running.timerStartedAt {
+                let liveSeconds = Date().timeIntervalSince(started)
+                let totalMinutes = Int((Double(running.minutes * 60) + max(0, liveSeconds)) / 60)
+                Text("● \(DurationFormatter.compact(minutes: max(0, totalMinutes)))")
+            } else {
+                Image(systemName: "timer")
+            }
+        }
+        // SwiftUI's MenuBarExtra caches the status-item rendering; forcing an id change
+        // every ~30s makes it pick up the new content.
+        .id(tick / 30)
     }
 }

@@ -22,6 +22,11 @@ final class AppState {
     var editingEntry: TimeEntry?
     var newTimerOpen: Bool = false
 
+    /// Bumps once per second. The menu-bar label reads it to drive live elapsed time
+    /// without using a TimelineView (which crashes inside MenuBarExtra labels).
+    var clockTick: Int = 0
+    private var tickerTask: Task<Void, Never>?
+
     let api: ProductiveApi
     private let client: ApiClient
     private let credentialsStore: CredentialsStore
@@ -49,6 +54,17 @@ final class AppState {
         }
         if let idle = defaults.object(forKey: DefaultsKey.idleThresholdMinutes) as? Int {
             idleThresholdMinutes = idle
+        }
+        startTicker()
+    }
+
+    private func startTicker() {
+        tickerTask?.cancel()
+        tickerTask = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                self?.clockTick &+= 1
+            }
         }
     }
 
