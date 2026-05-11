@@ -1,0 +1,9 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/
+!project.yml
+build/
+ProductiveTimer.app/
+*.xcuserstate

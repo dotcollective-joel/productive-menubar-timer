@@ -1,0 +1,13 @@
+{
+  "data": {
+    "id": "9001",
+    "type": "timers",
+    "attributes": {
+      "started_at": "2026-05-11T08:30:00Z",
+      "stopped_at": null
+    },
+    "relationships": {
+      "time_entry": { "data": { "type": "time_entries", "id": "1001" } }
+    }
+  }
+}

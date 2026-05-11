@@ -1,0 +1,65 @@
+{
+  "data": [
+    {
+      "id": "1001",
+      "type": "time_entries",
+      "attributes": {
+        "date": "2026-05-11",
+        "time": 45,
+        "billable_time": 45,
+        "note": "Fixing the build",
+        "timer_started_at": "2026-05-11T08:30:00+02:00",
+        "timer_stopped_at": "2026-05-11T08:25:00+02:00"
+      },
+      "relationships": {
+        "service": { "data": { "type": "services", "id": "10" } },
+        "task":    { "data": { "type": "tasks", "id": "20" } }
+      }
+    },
+    {
+      "id": "1002",
+      "type": "time_entries",
+      "attributes": {
+        "date": "2026-05-11",
+        "time": 30,
+        "billable_time": 0,
+        "note": null,
+        "timer_started_at": null,
+        "timer_stopped_at": "2026-05-11T07:00:00+02:00"
+      },
+      "relationships": {
+        "service": { "data": { "type": "services", "id": "11" } },
+        "task":    { "data": null }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "10",
+      "type": "services",
+      "attributes": { "name": "Development" },
+      "relationships": { "project": { "data": { "type": "projects", "id": "30" } } }
+    },
+    {
+      "id": "11",
+      "type": "services",
+      "attributes": { "name": "Internal" },
+      "relationships": { "project": { "data": { "type": "projects", "id": "31" } } }
+    },
+    {
+      "id": "20",
+      "type": "tasks",
+      "attributes": { "title": "Build login screen" }
+    },
+    {
+      "id": "30",
+      "type": "projects",
+      "attributes": { "name": "ProductiveTimer" }
+    },
+    {
+      "id": "31",
+      "type": "projects",
+      "attributes": { "name": "Admin" }
+    }
+  ]
+}
